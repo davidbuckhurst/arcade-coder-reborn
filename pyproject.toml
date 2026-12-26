@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arcade-coder-reborn"
+version = "0.1.0"
+description = "Control a Tech Will Save Us Arcade Coder from Python, over Bluetooth, using its original firmware"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["bleak>=0.22"]
+
+[project.optional-dependencies]
+images = ["Pillow>=9.1"]
+dev = ["pytest>=7", "Pillow>=9.1"]
+
+[project.scripts]
+arcade-coder-reborn = "arcade_coder_reborn.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+arcade_coder_reborn = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
